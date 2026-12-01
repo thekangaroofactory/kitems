@@ -33,6 +33,8 @@ dm_migrate <- function(data.model){
 
   # -- data model version
   version <- attributes(data.model)$version
+  if(is.null(version))
+    version <- "0"
   message("Data model migration start...")
   message("- data model version = ", version)
   dirty <- FALSE
@@ -107,9 +109,10 @@ dm_migrate <- function(data.model){
       dirty <- TRUE}
 
     # drop default.fun & default.val & merge into default
+    # force to char #928
     if(all(c("default.val", "default.fun") %in% names(data.model))){
       message("- merge columns = default.fun | default.val")
-      data.model <- data.model |> dplyr::mutate(default = dplyr::case_when(!is.na(default.fun) ~  default.fun, !is.na(default.val) ~ default.val, .default = NA))
+      data.model <- data.model |> dplyr::mutate(default = dplyr::coalesce(as.character(default.val), as.character(default.fun)))
       data.model$default.fun <- NULL
       data.model$default.val <- NULL
       dirty <- TRUE}
