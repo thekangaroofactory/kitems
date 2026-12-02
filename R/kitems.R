@@ -89,7 +89,10 @@
 kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
                    trigger = NULL, filter = NULL,
                    options = list(autosave = TRUE,
-                                  notify = TRUE)) {
+                                  notify = TRUE,
+                                  action_labels = list(create = "Create",
+                                                       update = "Update",
+                                                       delete = "Delete"))) {
 
   moduleServer(id, function(input, output, session) {
 
@@ -361,7 +364,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       # -- Check data model #290
       if(!is.null(k_data_model))
         actionButton(inputId = ns("item_create"),
-                     label = "Create"))
+                     label = options$action_labels$create))
 
 
     # -- dialog from button
@@ -480,7 +483,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_update"),
-                     label = "Update"))
+                     label = options$action_labels$update))
 
 
     # -- dialog from button
@@ -621,7 +624,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_delete"),
-                     label = "Delete"))
+                     label = options$action_labels$delete))
 
 
     # -- dialog
