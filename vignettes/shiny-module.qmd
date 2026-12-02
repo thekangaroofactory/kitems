@@ -66,6 +66,17 @@ kitems::kitems(id = "mydata",
                                                    delete = "Drop")))
 ```
 
+##### Action_icons
+
+This option can be used to customize the icons of the item action buttons:
+
+```{r, eval=FALSE}
+kitems::kitems(id = "mydata",
+               options = list(action_icons = list(create = icon("plus"),
+                                                  update = icon("pen"),
+                                                  delete = icon("xmark"))))
+```
+
 #### Reactive parameters
 
 Some of the arguments (only) accept reactive objects as input.\

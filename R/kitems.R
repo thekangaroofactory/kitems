@@ -36,7 +36,9 @@
 #' Behavior of the module server can be tuned using a list of options:
 #' - `autosave` is a logical whether the item auto save should be activated or not (default = `TRUE`)
 #' - `notify` is a logical if Shiny notifications should be displayed (default = `TRUE`)
-#' - `action_labels` is a list to customize action buttons (default = `list(create = "Create", update = "Update", delete = "Delete")`)
+#' - `action_labels` is a list to customize action buttons labels
+#' (default = `list(create = "Create", update = "Update", delete = "Delete")`)
+#' - `action_icons` is a list to customize action buttons icons (default = NULL)
 #' Partial lists are supported, with missing elements getting the default value.
 #'
 #' If autosave option is `FALSE`, the `item_save()` function should be used
@@ -365,7 +367,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       # -- Check data model #290
       if(!is.null(k_data_model))
         actionButton(inputId = ns("item_create"),
-                     label = options$action_labels$create))
+                     label = options$action_labels$create,
+                     icon = options$action_icons$create))
 
 
     # -- dialog from button
@@ -484,7 +487,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_update"),
-                     label = options$action_labels$update))
+                     label = options$action_labels$update,
+                     icon = options$action_icons$update))
 
 
     # -- dialog from button
@@ -625,7 +629,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_delete"),
-                     label = options$action_labels$delete))
+                     label = options$action_labels$delete,
+                     icon = options$action_icons$delete))
 
 
     # -- dialog
