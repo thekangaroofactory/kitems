@@ -36,6 +36,7 @@
 #' Behavior of the module server can be tuned using a list of options:
 #' - `autosave` is a logical whether the item auto save should be activated or not (default = `TRUE`)
 #' - `notify` is a logical if Shiny notifications should be displayed (default = `TRUE`)
+#' - `action_labels` is a list to customize action buttons (default = `list(create = "Create", update = "Update", delete = "Delete")`)
 #' Partial lists are supported, with missing elements getting the default value.
 #'
 #' If autosave option is `FALSE`, the `item_save()` function should be used
