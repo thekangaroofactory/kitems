@@ -118,9 +118,26 @@ admin_server <- function(input, output, session) {
 
   # -- read YAML
   yaml_init <- config_read(path)
-  config <- reactiveVal(yaml_init)
+
+  # -- check version
+  if(!is.null(yaml_init)){
+    pkg_version <- as.character(packageVersion("kitems"))
+    if(!identical(yaml_init$version, pkg_version)){
+      if(yaml_init$version < pkg_version){
+        cat("update version \n")
+        yaml_init$version <- pkg_version
+        config_write(yaml_init)
+        showNotification(paste("Config version has been updated to", yaml_init$version), type = "message")
+      } else {
+        showModal(
+          modalDialog(
+            title = "Version conflict",
+            paste0("Config version (", yaml_init$version, ") is newer than package version (", packageVersion("kitems"), ")."),
+            "Update the package version to >=", yaml_init$version, "."))
+        stopApp()}}}
 
   # -- reactive objects
+  config <- reactiveVal(yaml_init)
   item_list <- reactive(sapply(config()$items, "[[", "id"))
 
   # -- when YAML is missing
