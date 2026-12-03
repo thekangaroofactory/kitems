@@ -51,8 +51,10 @@ validate <- function(values, data.model, items = NULL, update = FALSE){
   helper <- function(key, value, att_dm){
 
     # -- input summary (debug)
-    catl("Process attribute: key =", key)
-    catl("- input value =", as.character(value), level = 2)
+    catl("Validate:")
+    catl("- key =", key)
+    catl("- input =",
+         if(length(value) == 1) as.character(value) else paste(as.character(value[[1]]), "[...]"), level = 2)
 
     # //////////////////////////////////////////////////////////////////////////
     # -- Validate or replace value(s)
