@@ -746,7 +746,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       observe({
 
         # -- check data model
-        req(has_date_attribute(config) && !is.null(prefiltered_items()))
+        req(has_date_attribute(config), !is.null(prefiltered_items()))
 
         catl(MODULE, "Update date sliderInput")
         catl("- strategy =", input$date_slider_strategy, level = 2)
@@ -757,21 +757,21 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
           min <- min(prefiltered_items()$date, na.rm = T)
           max <- max(prefiltered_items()$date, na.rm = T)
 
+          # -- Set value
+          # implement this_year strategy by default #211
+          # keep this year after item is added #223 & #242
+          value <- if(is.null(input$date_slider_strategy) || input$date_slider_strategy == "this-year"){
+            x <- ktools::filter_date(prefiltered_items(), unit = "year")$date
+            c(min(x), max(x))
+          } else input$date_slider
+
         } else {
 
           min <- Sys.Date()
           max <- min
+          value <- min
 
         }
-
-        # -- Set value
-        # implement this_year strategy by default #211
-        # keep this year after item is added #223 & #242
-        value <- if(is.null(input$date_slider_strategy) || input$date_slider_strategy == "this-year"){
-          x <- ktools::filter_date(prefiltered_items(), unit = "year")$date
-          c(min(x), max(x))
-        } else
-          value <- input$date_slider
 
         # -- date slider
         # adding as.Date() to ensure they all have same format #521
@@ -798,7 +798,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         catl(MODULE, "Apply custom pre-filtering on items")
 
         # -- test must be done out of the filter() function #593
-        # otherwise multiple confitions does not work
+        # otherwise multiple conditions does not work
         items <- if(is.list(trigger_filter_pre()))
           k_items() |> dplyr::filter(!!!trigger_filter_pre())
         else
