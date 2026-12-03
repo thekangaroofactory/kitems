@@ -4,12 +4,14 @@
 \alias{config_check}
 \title{Check Config}
 \usage{
-config_check(config, path = Sys.getenv("R_KITEMS_PATH"))
+config_check(config, item = NULL, path = Sys.getenv("R_KITEMS_PATH"))
 }
 \arguments{
 \item{config}{a config list}
 
-\item{path}{an option path}
+\item{item}{an optional item id}
+
+\item{path}{an optional path}
 }
 \value{
 a list
@@ -23,6 +25,9 @@ Each problem has a type (note, warning or error) and a message.
 Errors are most likely to prevent the package from working properly.
 Warnings may affect the behavior.
 Notes are here for information but should not affect the behavior.
+
+When \code{item} is NULL, all items are checked.
+Provide the targeted id to limit check to a specific item.
 
 By default, path is initialized with the \code{R_KITEMS_PATH} environment
 variable.

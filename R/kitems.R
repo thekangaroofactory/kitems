@@ -221,7 +221,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       if(!is.null(init_items)){
         catl(MODULE, "Checking items")
 
-        rc <- init_items |> check(config, item, path = path)
+        # pass item to avoid checking them all
+        rc <- init_items |> check(config, item = item, path = path)
         catl("- report has length", length(rc), level = 2)
 
         if(length(rc)){
