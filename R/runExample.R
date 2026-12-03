@@ -7,7 +7,7 @@
 #' @details
 #' When \code{example} is `NA`, the function will return the names of available apps.
 #'
-#' @export
+#' @keywords internal
 #'
 #' @examples
 #'
