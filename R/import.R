@@ -28,7 +28,7 @@
 #' import(config = c_create("test"), item_id = "foo", file = "./data.csv")
 #' }
 
-import <- function(config, item_id, file, col_id = NULL, force_id = FALSE,
+import <- function(config, item_id, file, col_id = NULL, force_id = FALSE, skip_save = FALSE,
                    path = Sys.getenv("R_KITEMS_PATH"), ...){
 
   # check arg
@@ -99,8 +99,9 @@ import <- function(config, item_id, file, col_id = NULL, force_id = FALSE,
                                                         type = col_types[[x]]))))
 
   # save
-  catl("Save config")
-  config_write(config, path)
+  if(!skip_save){
+    catl("Save config")
+    config_write(config, path)}
 
 
   # ////////////////////////////////////////////////////////////////////////////
