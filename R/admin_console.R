@@ -314,6 +314,66 @@ admin_server <- function(input, output, session) {
 
 
   # ////////////////////////////////////////////////////////////////////////////
+  # Import data
+
+  observeEvent(input$item_import, {
+
+    # get inputs
+    showModal(
+      modalDialog(
+        title = "Import",
+        textInput(inputId = "import_id", label = "Item id"),
+        fileInput(inputId = "import_file", label = "File"),
+        footer = tagList(modalButton(label = "Dismiss"),
+                         actionButton(inputId = "import_btn", label = "Import"))))
+
+    observeEvent(input$import_btn, {
+
+      req(input$import_id, input$import_file)
+      removeModal()
+
+      # secure
+      tryCatch({
+
+        # do import
+        # skip_save because reactive triggers auto save
+        cfg <- import(config = config(),
+                      item_id = input$import_id,
+                      file = input$import_file$datapath,
+                      col_id = NULL,
+                      force_id = FALSE,
+                      skip_save = TRUE,
+                      path = path,
+                      show_col_types = F)
+
+        # -- last tab id
+        last_tab <- utils::tail(item_list(), n = 1L)
+        if(length(last_tab) == 0) last_tab <- "home"
+
+        # store (& save)
+        config(cfg)
+        showNotification(paste("Item group", input$import_id, "has been created."),
+                         type = "message")
+
+        # -- ui: add item card
+        insertUI(selector = "#home-project-items > div:last",
+                 where = "beforeBegin",
+                 admin_item_card(name = input$import_id))
+
+        # -- ui: add item tab
+        bslib::nav_insert(id = "nav",
+                          target = last_tab,
+                          position = "after",
+                          nav = admin_item_layout(c_extract(config(), input$import_id)))
+
+      }, error = function(e) showNotification("Import failed.", type = "error"))
+
+    }, ignoreInit = T, once = T)
+
+  })
+
+
+  # ////////////////////////////////////////////////////////////////////////////
   # Danger zone(s)
 
   # -- extract 'dz' switch inputs & init cache
