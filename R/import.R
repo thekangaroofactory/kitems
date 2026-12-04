@@ -9,6 +9,7 @@
 #' @param file the file to import (passed to readr::read_delim()).
 #' @param col_id an optional column name for the id.
 #' @param force_id if the id column should be computed anyway (see details).
+#' @param skip_save if saving the YAML config should be skipped.
 #' @param path optional, the path where to store the item file.
 #' @param ... additional arguments to pass to readr::read_delim()
 #'
@@ -16,6 +17,10 @@
 #' When `force_id` is TRUE, then any existing 'id' column will be overwritten
 #' with new unique ids.
 #' This parameter will be ignored when `col_id` is provided.
+#'
+#' `skip_save` is useful when the YAML config object is stored in a reactive
+#' object that triggers some sort of auto save. This is the case within the
+#' Admin Console.
 #'
 #' @seealso [readr::read_delim()]
 #'
