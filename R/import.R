@@ -18,6 +18,8 @@
 #' with new unique ids.
 #' This parameter will be ignored when `col_id` is provided.
 #'
+#' If provided, `col_id` must be the name of a 'numeric' column.
+#'
 #' `skip_save` is useful when the YAML config object is stored in a reactive
 #' object that triggers some sort of auto save. This is the case within the
 #' Admin Console.
@@ -69,13 +71,19 @@ import <- function(config, item_id, file, col_id = NULL, force_id = FALSE, skip_
 
   } else {
 
-    # or check duplicated ids
+    # check col type
+    if(class(raw[[col_id]]) != "numeric")
+      stop("Id column type must be 'numeric'", col_id)
+
+    # check duplicated ids
     if(any(duplicated(raw[[col_id]])))
       stop("Duplicate values found in id column", col_id)
 
     if(col_id != "id"){
       catl("Rename", col_id, "into id")
-      raw |> dplyr::rename(id = !!col_id)}
+      raw <- raw |>
+        select(-any_of("id")) |>
+        dplyr::rename(id = !!col_id)}
 
   }
 
