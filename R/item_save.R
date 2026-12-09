@@ -32,7 +32,6 @@ item_save <- function(data, connector){
     } else
       iker::save_data(data,
                       path = connector$path,
-                      file = connector$file,
-                      verbose = !is.na(ktools::trace_level()) && ktools::trace_level() >= 2)
+                      file = connector$file)
 
 }
