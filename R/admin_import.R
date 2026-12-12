@@ -148,7 +148,7 @@ admin_import_server <- function(id, config, reserved = c_items(config), path = S
                                show_col_types = F)
 
       # get numeric cols without duplicated values
-      tmp <- tmp |> select(where(is.numeric))
+      tmp <- tmp |> dplyr::select(where(is.numeric))
       cols_cand <- names(tmp)[sapply(tmp, \(x) anyDuplicated(na.omit(x)) == 0)]
 
       # update input
