@@ -157,8 +157,9 @@ admin_import_server <- function(id, config, reserved = c_items(config), path = S
                           choices = cols_cand,
                           selected = if("id" %in% cols_cand) "id")
         bslib::nav_select(id = "import", selected = "step_3")
-      } else
-        bslib::nav_select(id = "import", selected = "step_4")
+      } else {
+        shinyjs::enable(id = "import_btn")
+        bslib::nav_select(id = "import", selected = "step_4")}
 
     })
 
@@ -183,17 +184,6 @@ admin_import_server <- function(id, config, reserved = c_items(config), path = S
     # navigation (next)
     observeEvent(input$next_3, {
 
-      # build summary
-      output$summary <- renderUI(
-        tagList(
-          p("Create item group with the following parameters:"),
-          tags$ul(
-            tags$li("Item id =", span(class = "text-primary", input$import_id)),
-            tags$li("Description =", if(isTruthy(input$import_desc)) span(class = "text-primary", input$import_desc)),
-            tags$li("Data source =", span(class = "text-primary", input$import_file$name)),
-            if(!is.null(input$import_id_col))
-              tags$li("Id column =", span(class = "text-primary", input$import_id_col), if(input$import_id_force) "(force compute)"))))
-
       # enable confirm
       shinyjs::enable(id = "import_btn")
       bslib::nav_select(id = "import", selected = "step_4")})
@@ -204,6 +194,19 @@ admin_import_server <- function(id, config, reserved = c_items(config), path = S
 
 
     # -- step 4 (confirm import)
+
+    # build summary
+    output$summary <- renderUI(
+      tagList(
+        p("Create item group with the following parameters:"),
+        tags$ul(
+          tags$li("Item id =", span(class = "text-primary", input$import_id)),
+          tags$li("Description =", if(isTruthy(input$import_desc)) span(class = "text-primary", input$import_desc)),
+          tags$li("Data source =", span(class = "text-primary", input$import_file$name)),
+          if(isTruthy(input$import_id_col))
+            tags$li("Id column =", span(class = "text-primary", input$import_id_col), if(input$import_id_force) "(force compute)"))))
+
+    # confirm import
     observeEvent(input$import_btn, {
 
       req(input$import_id, input$import_file)
