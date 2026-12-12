@@ -220,7 +220,7 @@ admin_import_server <- function(id, config, reserved = c_items(config), path = S
         cfg <- import(config = config,
                       item_id = input$import_id,
                       file = input$import_file$datapath,
-                      col_id = input$import_id_col,
+                      col_id = if(isTruthy(input$import_id_col)) input$import_id_col,
                       force_id = input$import_id_force,
                       skip_save = TRUE,
                       path = path,
