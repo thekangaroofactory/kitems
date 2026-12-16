@@ -57,7 +57,8 @@ admin_layout <- function(){
                                             bslib::layout_column_wrap(
                                               id = "home-project-items",
                                               bslib::card(id = "home-items-create",
-                                                          p(actionLink(inputId = "item_create", label = "Add"), "an item group to the project.")))))),
+                                                          p(actionLink(inputId = "item_create", label = "Add"), "an item group to the project."),
+                                                          p(actionLink(inputId = "item_import", label = "Import"), "data as a new item group.")))))),
 
                      # -- space
                      # To ensure dark mode switch is on right

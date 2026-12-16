@@ -1,4 +1,41 @@
 
+# kitems v0.8.2
+
+Enable external data import.
+
+## New feature 
+
+- Implement import from the admin console #930 
+
+## Enhancement 
+
+- Wrap import into a dedicated module #934 
+- Allow custom id column when importing data from the admin console #933 
+- Add skip_save parameter to import function #931 
+- Check config should not check all items #920 
+- Hide runExample function #866 
+- Implement the import function #694 
+- Implement transition intro to reveal layout once it is loaded #693 
+- Extend import from scratch capabilities #503 
+- Allow action button icons to be customized #446 
+- Allow action button labels to be customized #445 
+
+## Documentation 
+
+- Update roadmap article #935 
+- Add chapter about data import #932 
+- [documentation] Article about debug #799 
+
+## Bug 
+
+- Empty column id is sent to import when no id column is detected #940 
+- Import button remains disabled when id step is skipped #939 
+- Missing package name before call to select #938 
+- Admin needs to update config version #929 
+- Error when data model has no version #928 
+- [misc] Warning is displayed when deleting all items #860 
+
+
 # kitems v0.8.1
 
 Mostly convergence on top of v0.8.0 revision.

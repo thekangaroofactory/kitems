@@ -9,7 +9,8 @@ kitems(
   path = Sys.getenv("R_KITEMS_PATH"),
   trigger = NULL,
   filter = NULL,
-  options = list(autosave = TRUE, notify = TRUE)
+  options = list(autosave = TRUE, notify = TRUE, action_labels = list(create = "Create",
+    update = "Update", delete = "Delete"))
 )
 }
 \arguments{
@@ -49,6 +50,9 @@ Behavior of the module server can be tuned using a list of options:
 \itemize{
 \item \code{autosave} is a logical whether the item auto save should be activated or not (default = \code{TRUE})
 \item \code{notify} is a logical if Shiny notifications should be displayed (default = \code{TRUE})
+\item \code{action_labels} is a list to customize action buttons labels
+(default = \code{list(create = "Create", update = "Update", delete = "Delete")})
+\item \code{action_icons} is a list to customize action buttons icons (default = NULL)
 Partial lists are supported, with missing elements getting the default value.
 }
 

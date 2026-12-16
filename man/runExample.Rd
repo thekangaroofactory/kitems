@@ -21,3 +21,4 @@ When \code{example} is \code{NA}, the function will return the names of availabl
 runExample()
 }
 }
+\keyword{internal}

@@ -36,6 +36,9 @@
 #' Behavior of the module server can be tuned using a list of options:
 #' - `autosave` is a logical whether the item auto save should be activated or not (default = `TRUE`)
 #' - `notify` is a logical if Shiny notifications should be displayed (default = `TRUE`)
+#' - `action_labels` is a list to customize action buttons labels
+#' (default = `list(create = "Create", update = "Update", delete = "Delete")`)
+#' - `action_icons` is a list to customize action buttons icons (default = NULL)
 #' Partial lists are supported, with missing elements getting the default value.
 #'
 #' If autosave option is `FALSE`, the `item_save()` function should be used
@@ -89,7 +92,10 @@
 kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
                    trigger = NULL, filter = NULL,
                    options = list(autosave = TRUE,
-                                  notify = TRUE)) {
+                                  notify = TRUE,
+                                  action_labels = list(create = "Create",
+                                                       update = "Update",
+                                                       delete = "Delete"))) {
 
   moduleServer(id, function(input, output, session) {
 
@@ -215,7 +221,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       if(!is.null(init_items)){
         catl(MODULE, "Checking items")
 
-        rc <- init_items |> check(config, item, path = path)
+        # pass item to avoid checking them all
+        rc <- init_items |> check(config, item = item, path = path)
         catl("- report has length", length(rc), level = 2)
 
         if(length(rc)){
@@ -361,7 +368,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       # -- Check data model #290
       if(!is.null(k_data_model))
         actionButton(inputId = ns("item_create"),
-                     label = "Create"))
+                     label = options$action_labels$create,
+                     icon = options$action_icons$create))
 
 
     # -- dialog from button
@@ -480,7 +488,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_update"),
-                     label = "Update"))
+                     label = options$action_labels$update,
+                     icon = options$action_icons$update))
 
 
     # -- dialog from button
@@ -621,7 +630,8 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         NULL
       else
         actionButton(inputId = ns("item_delete"),
-                     label = "Delete"))
+                     label = options$action_labels$delete,
+                     icon = options$action_icons$delete))
 
 
     # -- dialog
@@ -736,7 +746,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
       observe({
 
         # -- check data model
-        req(has_date_attribute(config) && !is.null(prefiltered_items()))
+        req(has_date_attribute(config), !is.null(prefiltered_items()))
 
         catl(MODULE, "Update date sliderInput")
         catl("- strategy =", input$date_slider_strategy, level = 2)
@@ -747,21 +757,21 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
           min <- min(prefiltered_items()$date, na.rm = T)
           max <- max(prefiltered_items()$date, na.rm = T)
 
+          # -- Set value
+          # implement this_year strategy by default #211
+          # keep this year after item is added #223 & #242
+          value <- if(is.null(input$date_slider_strategy) || input$date_slider_strategy == "this-year"){
+            x <- ktools::filter_date(prefiltered_items(), unit = "year")$date
+            c(min(x), max(x))
+          } else input$date_slider
+
         } else {
 
           min <- Sys.Date()
           max <- min
+          value <- min
 
         }
-
-        # -- Set value
-        # implement this_year strategy by default #211
-        # keep this year after item is added #223 & #242
-        value <- if(is.null(input$date_slider_strategy) || input$date_slider_strategy == "this-year"){
-          x <- ktools::filter_date(prefiltered_items(), unit = "year")$date
-          c(min(x), max(x))
-        } else
-          value <- input$date_slider
 
         # -- date slider
         # adding as.Date() to ensure they all have same format #521
@@ -788,7 +798,7 @@ kitems <- function(id, path = Sys.getenv("R_KITEMS_PATH"),
         catl(MODULE, "Apply custom pre-filtering on items")
 
         # -- test must be done out of the filter() function #593
-        # otherwise multiple confitions does not work
+        # otherwise multiple conditions does not work
         items <- if(is.list(trigger_filter_pre()))
           k_items() |> dplyr::filter(!!!trigger_filter_pre())
         else

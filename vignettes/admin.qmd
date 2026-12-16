@@ -97,6 +97,26 @@ When the console detects no YAML config file in the given path, you will be aske
 
 ![No YAML detected](images/admin_no_yaml.jpg)
 
+### Import
+
+It is possible to import external data as a new item group in the project.
+
+This is done from the *home* tab of the Admin Console:
+
+![](images/import.png)
+
+In the modal dialog:
+
+- provide an id for the new item group
+- select the file to import
+
+The YAML config will be updated with the new item group and its attributes.\
+After the import, fine tuning the data model is performed as usual from the dedicated item tab.
+
+::: callout-tip
+Supported file formats are the ones defined in `readr::read_delim()` function that is used to read the data. It is possible to pass any argument to this function when calling the `import()` function from your own code.
+:::
+
 ### Migration
 
 From version [0.8.0](../news/index.html#kitems-v080), data governance is carried by a unique YAML config file for the project.

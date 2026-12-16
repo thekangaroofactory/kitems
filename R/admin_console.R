@@ -118,9 +118,26 @@ admin_server <- function(input, output, session) {
 
   # -- read YAML
   yaml_init <- config_read(path)
-  config <- reactiveVal(yaml_init)
+
+  # -- check version
+  if(!is.null(yaml_init)){
+    pkg_version <- as.character(utils::packageVersion("kitems"))
+    if(!identical(yaml_init$version, pkg_version)){
+      if(yaml_init$version < pkg_version){
+        cat("update version \n")
+        yaml_init$version <- pkg_version
+        config_write(yaml_init)
+        showNotification(paste("Config version has been updated to", yaml_init$version), type = "message")
+      } else {
+        showModal(
+          modalDialog(
+            title = "Version conflict",
+            paste0("Config version (", yaml_init$version, ") is newer than package version (", utils::packageVersion("kitems"), ")."),
+            "Update the package version to >=", yaml_init$version, "."))
+        stopApp()}}}
 
   # -- reactive objects
+  config <- reactiveVal(yaml_init)
   item_list <- reactive(sapply(config()$items, "[[", "id"))
 
   # -- when YAML is missing
@@ -292,6 +309,46 @@ admin_server <- function(input, output, session) {
                       target = last_tab,
                       position = "after",
                       nav = admin_item_layout(c_extract(config(), input$item_name)))
+
+  })
+
+
+  # ////////////////////////////////////////////////////////////////////////////
+  # Import data
+
+  observeEvent(input$item_import, {
+
+    # start module
+    module_id <- tolower(iker::rstring(n = 6))
+    callback <- admin_import_server(id = module_id,
+                                    config = config(),
+                                    path = path)
+
+    # observe import
+    observeEvent(callback(), {
+
+      # get latest tab
+      last_tab <- utils::tail(c_items(config()), n = 1L)
+      if(length(last_tab) == 0) last_tab <- "home"
+
+      # store config
+      config(callback()$config)
+
+      # ui: add item card
+      insertUI(selector = "#home-project-items > div:last",
+               where = "beforeBegin",
+               admin_item_card(name = callback()$id))
+
+      # ui: add item tab
+      bslib::nav_insert(id = "nav",
+                        target = last_tab,
+                        position = "after",
+                        nav = admin_item_layout(c_extract(callback()$config, callback()$id)))
+
+      # -- cleanup
+      session$destroy(module_id)
+
+    }, ignoreInit = TRUE, once = TRUE)
 
   })
 

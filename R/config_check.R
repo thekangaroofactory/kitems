@@ -6,7 +6,8 @@
 #' Check YAML config structure & content
 #'
 #' @param config a config list
-#' @param path an option path
+#' @param item an optional item id
+#' @param path an optional path
 #'
 #' @details
 #' The function will return a list of problems or an empty list.
@@ -14,6 +15,9 @@
 #' Errors are most likely to prevent the package from working properly.
 #' Warnings may affect the behavior.
 #' Notes are here for information but should not affect the behavior.
+#'
+#' When `item` is NULL, all items are checked.
+#' Provide the targeted id to limit check to a specific item.
 #'
 #' By default, path is initialized with the `R_KITEMS_PATH` environment
 #' variable.
@@ -26,7 +30,7 @@
 #' config_check(config)
 #' }
 
-config_check <- function(config, path = Sys.getenv("R_KITEMS_PATH")){
+config_check <- function(config, item = NULL, path = Sys.getenv("R_KITEMS_PATH")){
 
   # -- init
   rc <- list()
@@ -155,9 +159,18 @@ config_check <- function(config, path = Sys.getenv("R_KITEMS_PATH")){
 
   }
 
-  # loop over length & return
-  # so position is captured
-  ri <- unlist(lapply(1:length(config$items), item_helper, config$items), recursive = F)
+  # -- check item(s)
+  ri <- if(is.null(item)){
+
+    # check all items
+    unlist(lapply(1:length(config$items), item_helper, config$items), recursive = F)
+
+  } else {
+
+    # check specific item
+    item_helper(n = match(item, c_items(config)), items = config$items)
+
+  }
 
   # return
   if(length(ri))
