@@ -43,6 +43,8 @@ When \code{force_id} is TRUE, then any existing 'id' column will be overwritten
 with new unique ids.
 This parameter will be ignored when \code{col_id} is provided.
 
+If provided, \code{col_id} must be the name of a 'numeric' column.
+
 \code{skip_save} is useful when the YAML config object is stored in a reactive
 object that triggers some sort of auto save. This is the case within the
 Admin Console.
