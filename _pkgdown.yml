@@ -124,6 +124,7 @@ reference:
   - dm_to_yaml
   - dm_migrate
   - items
+  - import
 
 - subtitle: Helpers
   desc: These functions are helpers used by the module server.

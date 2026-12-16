@@ -4,7 +4,7 @@
 #' @param id the id of the module.
 #'
 #' @returns an HTML container
-#' @export
+#' @keywords internal
 #'
 #' @examples
 #' \dontrun{
@@ -70,7 +70,7 @@ admin_import_ui <- function(id){
 #' By default, `reserved` is extracted from the `config` existing items.
 #'
 #' @returns a reactive reference (holding the new config after import)
-#' @export
+#' @keywords internal
 #'
 #' @examples
 #' \dontrun{
