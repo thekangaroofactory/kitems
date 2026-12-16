@@ -33,7 +33,8 @@ Imports:
     bslib,
     shinyWidgets,
     crayon,
-    lifecycle
+    lifecycle,
+    readr
 Suggests: 
     knitr,
     rmarkdown,

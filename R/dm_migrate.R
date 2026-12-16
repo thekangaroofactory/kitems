@@ -9,6 +9,7 @@
 #'
 #' @return The migrated data model or `NA` if no migration is required.
 #' @export
+#' @importFrom rlang .data
 #'
 #' @examples
 #' \dontrun{
@@ -112,7 +113,7 @@ dm_migrate <- function(data.model){
     # force to char #928
     if(all(c("default.val", "default.fun") %in% names(data.model))){
       message("- merge columns = default.fun | default.val")
-      data.model <- data.model |> dplyr::mutate(default = dplyr::coalesce(as.character(default.val), as.character(default.fun)))
+      data.model <- data.model |> dplyr::mutate(default = dplyr::coalesce(as.character(.data$default.val), as.character(.data$default.fun)))
       data.model$default.fun <- NULL
       data.model$default.val <- NULL
       dirty <- TRUE}

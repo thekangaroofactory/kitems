@@ -72,7 +72,7 @@ import <- function(config, item_id, file, col_id = NULL, force_id = FALSE, skip_
   } else {
 
     # check col type
-    if(class(raw[[col_id]]) != "numeric")
+    if(!inherits(raw[[col_id]], "numeric"))
       stop("Id column type must be 'numeric'", col_id)
 
     # check duplicated ids
@@ -82,7 +82,7 @@ import <- function(config, item_id, file, col_id = NULL, force_id = FALSE, skip_
     if(col_id != "id"){
       catl("Rename", col_id, "into id")
       raw <- raw |>
-        select(-any_of("id")) |>
+        dplyr::select(-dplyr::any_of("id")) |>
         dplyr::rename(id = !!col_id)}
 
   }

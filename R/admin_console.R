@@ -121,7 +121,7 @@ admin_server <- function(input, output, session) {
 
   # -- check version
   if(!is.null(yaml_init)){
-    pkg_version <- as.character(packageVersion("kitems"))
+    pkg_version <- as.character(utils::packageVersion("kitems"))
     if(!identical(yaml_init$version, pkg_version)){
       if(yaml_init$version < pkg_version){
         cat("update version \n")
@@ -132,7 +132,7 @@ admin_server <- function(input, output, session) {
         showModal(
           modalDialog(
             title = "Version conflict",
-            paste0("Config version (", yaml_init$version, ") is newer than package version (", packageVersion("kitems"), ")."),
+            paste0("Config version (", yaml_init$version, ") is newer than package version (", utils::packageVersion("kitems"), ")."),
             "Update the package version to >=", yaml_init$version, "."))
         stopApp()}}}
 
