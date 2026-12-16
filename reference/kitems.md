@@ -10,7 +10,8 @@ kitems(
   path = Sys.getenv("R_KITEMS_PATH"),
   trigger = NULL,
   filter = NULL,
-  options = list(autosave = TRUE, notify = TRUE)
+  options = list(autosave = TRUE, notify = TRUE, action_labels = list(create = "Create",
+    update = "Update", delete = "Delete"))
 )
 ```
 
@@ -69,8 +70,14 @@ Behavior of the module server can be tuned using a list of options:
   or not (default = `TRUE`)
 
 - `notify` is a logical if Shiny notifications should be displayed
-  (default = `TRUE`) Partial lists are supported, with missing elements
-  getting the default value.
+  (default = `TRUE`)
+
+- `action_labels` is a list to customize action buttons labels (default
+  = `list(create = "Create", update = "Update", delete = "Delete")`)
+
+- `action_icons` is a list to customize action buttons icons (default =
+  NULL) Partial lists are supported, with missing elements getting the
+  default value.
 
 If autosave option is `FALSE`, the
 [`item_save()`](https://thekangaroofactory.github.io/kitems/reference/item_save.md)

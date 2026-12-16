@@ -148,6 +148,8 @@ The functions related to advanced admin tasks.
   : Data Model Migration
 - [`items()`](https://thekangaroofactory.github.io/kitems/reference/items.md)
   **\[experimental\]** : Get Items
+- [`import()`](https://thekangaroofactory.github.io/kitems/reference/import.md)
+  : Import
 
 ### Helpers
 

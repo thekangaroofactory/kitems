@@ -123,6 +123,34 @@ be asked if you want to create a one:
 
 No YAML detected
 
+### Import
+
+It is possible to import external data as a new item group in the
+project.
+
+This is done from the *home* tab of the Admin Console:
+
+![](images/import.png)
+
+In the modal dialog:
+
+- provide an id for the new item group
+- select the file to import
+
+The YAML config will be updated with the new item group and its
+attributes.  
+After the import, fine tuning the data model is performed as usual from
+the dedicated item tab.
+
+> **Tip**
+>
+> Supported file formats are the ones defined in
+> [`readr::read_delim()`](https://readr.tidyverse.org/reference/read_delim.html)
+> function that is used to read the data. It is possible to pass any
+> argument to this function when calling the
+> [`import()`](https://thekangaroofactory.github.io/kitems/reference/import.md)
+> function from your own code.
+
 ### Migration
 
 From version
