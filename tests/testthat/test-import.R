@@ -1,5 +1,6 @@
 
 # prepare
+create_testdata()
 write.csv(data.frame(id = 1, comment = "dummy"),
           file = file.path(testdata_path_base, "data.csv"),
           quote = FALSE,
