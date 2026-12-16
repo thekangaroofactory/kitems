@@ -20,3 +20,4 @@ Import Module UI
 admin_import_ui(id = "import")
 }
 }
+\keyword{internal}
